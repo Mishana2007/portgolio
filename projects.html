@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Технические работы — mishalovo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <style>
+    :root{
+      --bg1:#0e1625; --bg2:#0b111a;
+      --glass:rgba(255,255,255,.06);
+      --muted:#aeb8c7; --text:#dfe5ef;
+      --g1:#6aa0ff; --g2:#a375ff;
+    }
+    html,body{height:100%}
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+    body{
+      margin:0; color:var(--text); font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;
+      background:
+        radial-gradient(900px 500px at 20% 0%, rgba(64,76,105,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 100%);
+    }
+
+    .wrap{min-height:100%; display:grid; place-items:center; padding:32px 20px}
+    .card{
+      width:min(820px, 100%);
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+      border:1px solid var(--glass);
+      border-radius:22px;
+      box-shadow:0 18px 46px rgba(0,0,0,.28);
+      padding:28px 22px 26px;
+      text-align:center;
+      position:relative; overflow:hidden;
+    }
+    .card::after{content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+      box-shadow:inset 0 0 0 1px rgba(127,183,255,.18)}
+
+    .brand{
+      font-weight:900; font-size:clamp(22px,4.5vw,36px); margin:0 0 6px;
+      background:linear-gradient(135deg,var(--g1),var(--g2));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .badge{
+      width:72px;height:72px;border-radius:18px;margin:6px auto 12px;
+      display:grid;place-items:center;font-size:36px;
+      border:1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(60% 60% at 30% 25%, rgba(255,255,255,.22), transparent 60%),
+        linear-gradient(180deg,#1a2333,#111827);
+      box-shadow:0 12px 24px rgba(0,0,0,.35);
+      animation:pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+    .title{margin:8px 0 6px; font-weight:900; font-size:clamp(20px,3.2vw,28px)}
+    .text{margin:0 0 14px; color:var(--muted)}
+
+    .bar{
+      width:min(520px, 100%); height:10px; margin:10px auto 20px; border-radius:999px;
+      background:linear-gradient(180deg, #2a3345, #1e2634);
+      position:relative; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(255,255,255,.05);
+    }
+    .fill{
+      position:absolute; left:0; top:0; height:100%; width:0%;
+      border-radius:999px;
+      background:linear-gradient(90deg, rgba(255,255,255,.35), rgba(255,255,255,0)) 0/12px 100% no-repeat,
+                 linear-gradient(90deg, var(--g1), var(--g2));
+      animation:load 3.2s cubic-bezier(.2,.8,.2,1) infinite;
+    }
+    @keyframes load{0%{width:0%}60%{width:92%}100%{width:100%}}
+
+    .actions{display:flex; justify-content:center}
+    .btn{
+      box-sizing:border-box;
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 18px; border-radius:999px; border:0; color:#fff; font-weight:900; line-height:1;
+      background:linear-gradient(135deg,var(--g1),var(--g2));
+      box-shadow:0 16px 36px rgba(120,120,255,.35);
+      -webkit-appearance:none; appearance:none; text-decoration:none;
+    }
+    .btn svg{width:18px;height:18px}
+    @media (max-width:640px){
+      .btn{padding:12px 16px; font-size:16px; width:auto; max-width:320px}
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card" role="status" aria-live="polite">
+      <h1 class="brand">mishalovo</h1>
+      <div class="badge" aria-hidden="true">🛠️</div>
+      <h2 class="title">На сайте ведутся технические работы</h2>
+      <p class="text">Мы обновляем систему и улучшаем сервис. Страница будет доступна в ближайшее время. Приносим извинения за возможные неудобства.</p>
+
+      <div class="bar" aria-hidden="true"><span class="fill"></span></div>
+
+      <div class="actions">
+        <a class="btn" href="/">На главную</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

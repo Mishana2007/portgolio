@@ -1,0 +1,2604 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AV.Dev — Full-Stack Разработчик</title>
+<meta name="color-scheme" content="dark">
+<style>
+/* =========================
+   Глобальные переменные
+   ========================= */
+:root{
+  --bg-0:#07090f;
+  --bg-1:#0b111c;
+  --text:#E6ECF3;
+  --muted:#9AA5B1;
+  --line:#30394A;
+  --ring:#1F2937;
+  --grad-1:#5B8BFF;
+  --grad-2:#A76BFF;
+  --btn-dark:#0F1522;
+  --white:#fff;
+  --shadow-lg:0 10px 30px rgba(0,0,0,.35);
+  --radius-xl:20px;
+  --radius-full:999px;
+  --maxw:1200px;
+}
+
+/* =========================
+   Сброс и базовые стили
+   ========================= */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans";
+  color:var(--text);
+  background:
+    radial-gradient(1200px 600px at 75% 35%, #211134 0%, transparent 60%),
+    radial-gradient(800px 500px at 10% 20%, #101829 0%, transparent 55%),
+    linear-gradient(180deg, var(--bg-0), var(--bg-1));
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+
+/* =========================
+   Контейнер
+   ========================= */
+.container{
+  width:100%;
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:0 24px;
+}
+
+/* =========================
+   Блок 1 — Хедер/Меню
+   ========================= */
+.header{
+  position:sticky; top:0; z-index:50;
+  backdrop-filter:saturate(130%) blur(8px);
+  background:linear-gradient(180deg, rgba(10,15,25,.85), rgba(10,15,25,.55));
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.header-row{
+  display:flex; align-items:center; gap:20px;
+  height:68px;
+}
+.brand{
+  display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.2px;
+}
+.brand .dot{
+  width:10px; height:10px; border-radius:50%;
+  background:linear-gradient(135deg, var(--grad-1), var(--grad-2));
+  box-shadow:0 0 16px rgba(126,108,255,.7);
+}
+
+/* Десктоп навигация */
+.nav{
+  margin-left:auto; display:flex; align-items:center; gap:26px;
+}
+.nav a{
+  color:#c9d2dd; font-weight:500; opacity:.9;
+}
+.nav a:hover{color:var(--white)}
+.cta{
+  margin-left:8px;
+  padding:10px 18px; border-radius:var(--radius-full);
+  background:linear-gradient(135deg, var(--grad-1), var(--grad-2));
+  color:#fff; font-weight:700; box-shadow:var(--shadow-lg); border:0;
+}
+
+/* Мобильное меню */
+.burger{
+  margin-left:auto; display:none; width:42px; height:42px;
+  border-radius:12px; border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.02); color:#cbd5e1;
+}
+.burger svg{width:22px;height:22px}
+
+.mmenu{
+  position:fixed; inset:0; background:rgba(5,8,13,.7);
+  display:none; z-index:60;
+}
+.mmenu.open{display:block}
+.msheet{
+  position:absolute; right:0; top:0; height:100%; width:min(86%,420px);
+  background:linear-gradient(180deg, #0c1321, #0a0f1a);
+  border-left:1px solid rgba(255,255,255,.06);
+  box-shadow: -24px 0 60px rgba(0,0,0,.45);
+  padding:22px;
+  display:flex; flex-direction:column; gap:18px;
+}
+.msheet a{padding:12px 14px; border-radius:12px; color:#dbe3ee; border:1px solid rgba(255,255,255,.06)}
+.msheet a:hover{background:rgba(255,255,255,.04)}
+.msheet .cta{display:inline-block; text-align:center;}
+
+/* =========================
+   Блок 2 — Hero
+   ========================= */
+.hero{position:relative; overflow:hidden}
+.hero-in{
+  display:grid; gap:44px; align-items:center;
+  grid-template-columns: 1.2fr 1fr;
+  padding:70px 0 90px;
+}
+
+/* Левая колонка */
+.h-eyebrow{
+  font-weight:700; color:#a6b3c4; letter-spacing:.12em; text-transform:uppercase;
+  font-size:.78rem;
+}
+.h-title{
+  margin:6px 0 6px;
+  font-weight:800;
+  line-height:1.05;
+  font-size:clamp(34px, 6vw, 84px);
+}
+.h-role{
+  font-weight:800;
+  background:linear-gradient(135deg, var(--grad-1), var(--grad-2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  font-size:clamp(20px, 3.2vw, 32px);
+}
+.h-desc{max-width:52ch; color:var(--muted); margin-top:14px}
+.h-desc + .h-desc{margin-top:6px}
+
+.h-actions{display:flex; flex-wrap:wrap; gap:14px; margin-top:28px}
+.btn{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:14px 20px; border-radius:var(--radius-full); border:1px solid transparent;
+  font-weight:700; transition:.2s;
+}
+.btn-primary{
+  background:linear-gradient(135deg, var(--grad-1), var(--grad-2));
+  color:#fff; box-shadow:var(--shadow-lg);
+}
+.btn-primary:hover{transform:translateY(-1px)}
+.btn-ghost{
+  background:transparent; color:#e8eef7;
+  border-color:#465166;
+}
+.btn-ghost:hover{background:#0d1524}
+
+.h-social{display:flex; gap:12px; margin-top:26px}
+.soc{
+  width:44px; height:44px; border-radius:50%;
+  display:grid; place-items:center; color:#d5deea;
+  background:var(--btn-dark); border:1px solid #1f2a3d;
+}
+.soc:hover{border-color:#3b4a66}
+
+/* Правая колонка — круги/сцена */
+.scene{
+  position:relative; min-height:460px;
+  display:grid; place-items:center;
+}
+.rings{
+  position:absolute; inset:0; display:grid; place-items:center;
+}
+.ring{
+  position:absolute; border:1.5px solid #2A3345; border-radius:50%;
+  animation:spin 32s linear infinite;
+  box-shadow:0 0 0 2px rgba(255,255,255,.02) inset;
+}
+.r1{width:430px; height:430px; animation-duration:34s}
+.r2{width:560px; height:560px; animation-direction:reverse; animation-duration:46s; opacity:.8}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.tile{
+  width:210px; height:210px; border-radius:24px;
+  background:radial-gradient(120px 120px at 30% 20%, rgba(145,111,255,.25), transparent 60%),
+             linear-gradient(180deg, rgba(13,22,38,.9), rgba(8,13,22,.9));
+  border:1px solid #313B50;
+  box-shadow:0 12px 40px rgba(0,0,0,.45), inset 0 0 40px rgba(118,95,255,.12);
+  display:grid; place-items:center;
+}
+.tile svg{width:74px;height:74px;opacity:.9;filter:drop-shadow(0 6px 16px rgba(120,110,255,.35))}
+
+/* Фоновые «частицы» */
+.particles{position:absolute; inset:0; pointer-events:none; z-index:0}
+.dot{
+  position:absolute; width:6px; height:6px; border-radius:50%;
+  background:#2a3448; opacity:.6; filter:blur(.2px);
+  animation:float 8s ease-in-out infinite;
+}
+@keyframes float{
+  0%{transform:translateY(0) translateX(0)}
+  50%{transform:translateY(-10px) translateX(6px)}
+  100%{transform:translateY(0) translateX(0)}
+}
+
+/* =========================
+   Адаптив
+   ========================= */
+@media (max-width:1100px){
+  .hero-in{grid-template-columns:1fr; padding:52px 0 70px}
+  .scene{order:-1; min-height:380px}
+  .r1{width:360px;height:360px}
+  .r2{width:470px;height:470px}
+}
+@media (max-width:860px){
+  .nav{display:none}
+  .burger{display:grid; place-items:center}
+  .h-actions{gap:10px}
+}
+@media (max-width:520px){
+  .container{padding:0 18px}
+  .h-title{letter-spacing:-.5px}
+  .tile{width:180px;height:180px}
+  .r1{width:300px;height:300px}
+  .r2{width:380px;height:380px}
+  .soc{width:42px;height:42px}
+}
+
+
+/* =========  About / Обо мне  ========= */
+:root{
+  --blue-1:#5B8BFF;
+  --purple-1:#A76BFF;
+  --green-1:#22C55E;
+  --chip-bg:#0f1522;
+  --panel:#0b111a;
+}
+
+.about{
+  position:relative;
+  padding:72px 0 84px;
+  background:
+    radial-gradient(900px 500px at 15% 0%, rgba(48,56,86,.22), transparent 60%),
+    linear-gradient(180deg, rgba(8,12,20,0) 0%, rgba(8,12,20,.35) 100%);
+}
+.about-grid{
+  display:grid; gap:42px; align-items:center;
+  grid-template-columns: 1.15fr 1fr;
+}
+.sec-title{
+  font-weight:800; line-height:1.06;
+  font-size:clamp(28px, 4.8vw, 58px);
+  background:linear-gradient(135deg, var(--blue-1), var(--purple-1));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  margin:0 0 16px;
+}
+.about p.lead{
+  color:var(--muted);
+  max-width:62ch;
+  margin:0 0 10px;
+}
+
+/* Статистика */
+.stats{
+  display:grid; grid-template-columns:repeat(3, minmax(0,1fr));
+  gap:18px; margin:28px 0 22px;
+}
+.stat{
+  display:flex; align-items:center; gap:14px;
+  padding:16px 18px; border-radius:18px;
+  background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01));
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:0 10px 20px rgba(0,0,0,.28) inset;
+}
+.icon{
+  width:56px; height:56px; border-radius:16px;
+  display:grid; place-items:center; color:#fff;
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.08);
+}
+.icon.blue { background:radial-gradient(55% 55% at 30% 25%, rgba(111,149,255,.55), rgba(44,63,118,.45)), linear-gradient(180deg,#101b33,#0c1424);}
+.icon.purple{ background:radial-gradient(55% 55% at 30% 25%, rgba(175,120,255,.55), rgba(95,54,146,.45)), linear-gradient(180deg,#131433,#0c0f24);}
+.icon.green { background:radial-gradient(55% 55% at 30% 25%, rgba(72,219,128,.55), rgba(17,78,47,.45)), linear-gradient(180deg,#0f1f17,#0a1410);}
+.stat .num{font-weight:800; font-size:28px}
+.stat .cap{font-size:13px; color:var(--muted); margin-top:2px}
+
+/* Технологии — чипы */
+.chips{display:flex; flex-wrap:wrap; gap:10px}
+.chip{
+  padding:10px 14px; border-radius:999px; font-weight:600; font-size:14px;
+  border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+  color:#cfe6ff;
+}
+
+/* Правая колонка — медиа */
+.about-media{position:relative}
+.media-card{
+  position:relative; overflow:hidden; border-radius:22px;
+  background:#0d1524; border:1px solid #2f3a4f;
+  box-shadow:0 16px 48px rgba(0,0,0,.45);
+}
+.media-card img{display:block; width:100%; height:auto; object-fit:cover}
+
+.floating-chip{
+  position:absolute; right:16px; top:16px; z-index:2;
+  width:44px; height:44px; border-radius:999px;
+  display:grid; place-items:center; color:#fff;
+  background:linear-gradient(135deg, var(--blue-1), var(--purple-1));
+  box-shadow:0 8px 22px rgba(90,110,255,.35);
+  border:1px solid rgba(255,255,255,.2);
+}
+.corner-dot{
+  position:absolute; width:16px; height:16px; border-radius:50%;
+  box-shadow:0 8px 18px rgba(0,0,0,.35);
+}
+.corner-dot.left{ left:-8px; top:38%; background:var(--blue-1)}
+.corner-dot.br{ right:-6px; bottom:-6px; background:var(--purple-1)}
+
+/* Адаптив */
+@media (max-width:1100px){
+  .about-grid{grid-template-columns:1fr; gap:28px}
+  .about-media{order:-1}
+}
+@media (max-width:680px){
+  .stats{grid-template-columns:1fr; gap:12px}
+  .stat{padding:14px}
+  .icon{width:52px;height:52px}
+}
+
+
+:root{
+  --tech-card:#0e1625;
+  --glass:rgba(255,255,255,.06);
+  --line:#2a3345;
+
+  /* палитры трёх колонок */
+  --c-front-1:#86d1ff; --c-front-2:#4aa6ff;
+  --c-back-1:#8fe3b6;  --c-back-2:#5acb97;
+  --c-bots-1:#ffc56a;  --c-bots-2:#ff9f3f;
+}
+
+/* Раздел */
+.tech{position:relative; padding:76px 0 90px;}
+.tech .container{max-width:1200px;margin:0 auto;padding:0 24px}
+.tech-title{
+  text-align:center;font-weight:900;letter-spacing:.2px;
+  font-size:clamp(28px,5vw,56px);margin:0 0 8px;
+  background:linear-gradient(135deg,#6aa0ff,#a375ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.tech-sub{text-align:center;color:#aeb8c7;margin:0 0 34px}
+
+/* Сетка карточек */
+.tech-grid{display:grid;gap:22px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1024px){.tech-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:680px){.tech-grid{grid-template-columns:1fr}}
+
+/* Карточка */
+.tcard{
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+  border:1px solid var(--glass); border-radius:22px;
+  box-shadow:0 18px 46px rgba(0,0,0,.28); padding:22px;
+}
+
+/* Шапка карточки + «кружочек» */
+.thead{display:flex;align-items:center;gap:12px;font-weight:800;font-size:18px;margin-bottom:16px}
+.dot{
+  position:relative; width:14px; height:14px; border-radius:999px;
+  filter:drop-shadow(0 0 10px rgba(120,140,255,.6));
+}
+.dot::before{
+  content:""; position:absolute; inset:-4px; border-radius:inherit;
+  background:radial-gradient(circle at 50% 50%, rgba(255,255,255,.85) 0 24%, transparent 26% 100%),
+              conic-gradient(from 0deg, rgba(255,255,255,.25), transparent 45%, rgba(255,255,255,.25), transparent 80%, rgba(255,255,255,.25));
+  opacity:.55;
+}
+.dot.front{background:radial-gradient(35% 35% at 30% 30%, var(--c-front-1), var(--c-front-2))}
+.dot.back {background:radial-gradient(35% 35% at 30% 30%, var(--c-back-1),  var(--c-back-2))}
+.dot.bots {background:radial-gradient(35% 35% at 30% 30%, var(--c-bots-1),  var(--c-bots-2))}
+
+/* Элемент навыка */
+.skill{margin:16px 0}
+.s-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:600;color:#d8e2f1}
+.s-left{display:flex;align-items:center;gap:10px}
+.pct{color:#9fb0c7;font-weight:700;min-width:42px;text-align:right}
+
+/* Круглые смайлики-бейджи */
+.badge{
+  --bg1:#6aa0ff; --bg2:#3a78ff; --glow:rgba(106,160,255,.5);
+  width:28px;height:28px;border-radius:999px;display:grid;place-items:center;
+  font-size:16px;line-height:1;border:1px solid rgba(255,255,255,.12);
+  background:
+    radial-gradient(60% 60% at 30% 25%, rgba(255,255,255,.28), transparent 60%),
+    linear-gradient(135deg, var(--bg1), var(--bg2));
+  box-shadow:0 8px 20px var(--glow), inset 0 0 10px rgba(255,255,255,.08);
+  transform:scale(.9); opacity:0; transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s;
+  transition-delay:var(--d,0ms);
+}
+/* цвета бейджей по технологиям */
+.badge.react   {--bg1:#b28dff;--bg2:#6a7dff;--glow:rgba(142,124,255,.55)}
+.badge.vue     {--bg1:#7de3a7;--bg2:#36b87a;--glow:rgba(91,216,151,.5)}
+.badge.ts      {--bg1:#79b6ff;--bg2:#2f83ff;--glow:rgba(99,165,255,.5)}
+.badge.next    {--bg1:#ffe08a;--bg2:#ffb33f;--glow:rgba(255,191,67,.45)}
+.badge.node    {--bg1:#9ef0c3;--bg2:#43cc8b;--glow:rgba(120,230,170,.5)}
+.badge.python  {--bg1:#ffd86a;--bg2:#7aa6ff;--glow:rgba(255,205,106,.45)}
+.badge.pgsql   {--bg1:#a0b6c9;--bg2:#5c7a95;--glow:rgba(136,165,190,.45)}
+.badge.mongo   {--bg1:#9ae18f;--bg2:#2f9b60;--glow:rgba(110,220,150,.5)}
+.badge.tg      {--bg1:#8dd7ff;--bg2:#3aa9ff;--glow:rgba(110,190,255,.5)}
+.badge.rest    {--bg1:#ffc56a;--bg2:#ff9f3f;--glow:rgba(255,180,90,.5)}
+.badge.gql     {--bg1:#ff8ad1;--bg2:#b458ff;--glow:rgba(230,120,210,.5)}
+.badge.ws      {--bg1:#ffd56a;--bg2:#ff993f;--glow:rgba(255,175,80,.5)}
+
+/* Прогресс-линия */
+.bar{position:relative;height:10px;border-radius:999px;background:linear-gradient(180deg,var(--line),#1e2634);overflow:hidden;margin-top:8px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+.fill{position:absolute;left:0;top:0;height:100%;width:0;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:width 1.25s cubic-bezier(.2,.8,.2,1)}
+.fill.front{background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,0)) 0/12px 100% no-repeat, var(--c-front-1)}
+.fill.back {background:linear-gradient(90deg,rgba(255,255,255,.32),rgba(255,255,255,0)) 0/12px 100% no-repeat, var(--c-back-1)}
+.fill.bots {background:linear-gradient(90deg,rgba(255,255,255,.30),rgba(255,255,255,0)) 0/12px 100% no-repeat, var(--c-bots-1)}
+
+/* Состояние "секция сыграла" — показываем бейджи */
+.tech.played .badge{transform:scale(1); opacity:1}
+
+
+
+/* ======= PORTFOLIO ======= */
+:root{
+  --pf-card: rgba(255,255,255,.04);
+  --pf-glass: rgba(255,255,255,.06);
+  --pf-line: #2a3345;
+  --pf-title-g1:#6aa0ff; --pf-title-g2:#a375ff;
+  --pf-accent:#7fb7ff;
+  --pf-shadow: 0 18px 46px rgba(0,0,0,.28);
+}
+
+.portfolio{padding:76px 0 90px}
+.portfolio .container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+.port-title{
+  text-align:center;font-weight:900;letter-spacing:.2px;
+  font-size:clamp(28px,5vw,56px);margin:0 0 8px;
+  background:linear-gradient(135deg,var(--pf-title-g1),var(--pf-title-g2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.port-sub{ text-align:center;color:#aeb8c7;margin:0 0 30px}
+
+/* сетка карточек */
+.port-grid{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){ .port-grid{grid-template-columns:1fr} }
+
+/* карточка */
+.pcard{
+  position:relative;border-radius:22px;overflow:hidden;
+  background:linear-gradient(180deg,var(--pf-card),rgba(255,255,255,.015));
+  border:1px solid var(--pf-glass);box-shadow:var(--pf-shadow);
+  display:flex;flex-direction:column;min-height:380px;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+}
+.pcard:hover{ transform:translateY(-4px) }
+
+/* медиа */
+.p-media{position:relative;aspect-ratio: 16/9; background:#0d1524}
+.p-media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.02)}
+/* подсветка рамки как на скрине */
+.pcard:hover .p-media::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  box-shadow:inset 0 0 0 2px rgba(127,183,255,.55);
+}
+
+/* иконки-экшены */
+.act{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.92);
+  display:flex;gap:10px;opacity:0;transition:.35s;
+}
+.pcard:hover .act{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.abtn{
+  width:44px;height:44px;border-radius:999px;display:grid;place-items:center;
+  border:1px solid var(--pf-glass);
+  background:rgba(8,12,20,.55);backdrop-filter:blur(8px);
+  color:#d9e6ff;transition:.2s;
+}
+.abtn:hover{background:rgba(8,12,20,.75)}
+.abtn svg{width:20px;height:20px}
+
+/* контент карточки */
+.p-body{padding:18px 18px 16px}
+.p-title{margin:0 0 8px;font-weight:800;font-size:20px}
+.p-desc{margin:0;color:#aeb8c7}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tag{
+  padding:8px 12px;border-radius:999px;font-weight:600;font-size:13px;
+  border:1px solid var(--pf-glass);background:rgba(255,255,255,.03);color:#cde3ff;
+}
+
+/* появление карточек при скролле */
+.pcard{opacity:0;transform:translateY(16px)}
+.pcard.show{opacity:1;transform:translateY(0);transition:.5s cubic-bezier(.2,.8,.2,1)}
+
+/* кнопка "Смотреть все работы" */
+.more-wrap{display:flex;justify-content:center;margin-top:26px}
+.more-btn{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:14px 22px;border-radius:999px;font-weight:800;color:#fff;
+  background:linear-gradient(135deg,#5b8bff,#a76bff);
+  box-shadow:0 16px 36px rgba(95,125,255,.35);border:0;
+}
+.more-btn svg{width:18px;height:18px}
+.more-btn:active{transform:translateY(1px)}
+
+
+
+/* ======= SERVICES / Услуги ======= */
+:root{
+  --svc-glass: rgba(255,255,255,.06);
+  --svc-card:  rgba(255,255,255,.04);
+  --svc-muted: #aeb8c7;
+  --svc-title-g1:#6aa0ff; --svc-title-g2:#a375ff;
+  --svc-bg-1:#0e1625; --svc-bg-2:#0b111a;
+}
+
+.services{padding:76px 0 90px; background:
+  radial-gradient(900px 500px at 15% 0%, rgba(64,76,105,.18), transparent 60%),
+  linear-gradient(180deg, rgba(8,12,20,0) 0%, rgba(8,12,20,.35) 100%);}
+.services .container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+.s-title{
+  text-align:center;font-weight:900;letter-spacing:.2px;
+  font-size:clamp(28px,5vw,56px);margin:0 0 8px;
+  background:linear-gradient(135deg,var(--svc-title-g1),var(--svc-title-g2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.s-sub{text-align:center;color:var(--svc-muted);margin:0 0 34px}
+
+/* сетка */
+.s-grid{display:grid;gap:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:900px){.s-grid{grid-template-columns:1fr}}
+
+/* карточка */
+.scard{
+  position:relative; display:flex; flex-direction:column; justify-content:space-between;
+  min-height:360px; padding:24px; border-radius:22px; overflow:hidden;
+  background:linear-gradient(180deg,var(--svc-card),rgba(255,255,255,.015));
+  border:1px solid var(--svc-glass);
+  box-shadow:0 18px 46px rgba(0,0,0,.28);
+  transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+  opacity:0; transform:translateY(16px);
+}
+.scard.show{opacity:1; transform:translateY(0)}
+.scard:hover{transform:translateY(-3px)}
+.scard::after{ /* мягкая подсветка обводки на hover */
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  box-shadow:inset 0 0 0 0 rgba(127,183,255,.55); transition:.35s;
+}
+.scard:hover::after{box-shadow:inset 0 0 0 2px rgba(127,183,255,.45)}
+
+/* шапка */
+.s-head{display:flex; align-items:center; gap:14px; margin-bottom:10px}
+.s-ico{
+  width:52px;height:52px;border-radius:14px; display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.12); 
+  background:
+    radial-gradient(60% 60% at 30% 25%, rgba(255,255,255,.22), transparent 60%),
+    linear-gradient(180deg,#1a2333,#111827);
+  color:#dfe8ff; box-shadow:0 12px 24px rgba(0,0,0,.35);
+  transform:scale(.92); opacity:0; transition:.45s cubic-bezier(.2,.8,.2,1);
+}
+.scard.show .s-ico{transform:scale(1); opacity:1}
+.s-ico svg{width:24px;height:24px}
+
+/* тексты */
+.s-name{margin:0; font-weight:800; font-size:22px}
+.s-desc{margin:8px 0 10px; color:var(--svc-muted)}
+.s-price{margin:6px 0 10px; font-weight:900; font-size:20px}
+.s-price small{font-weight:600; color:var(--svc-muted)}
+
+/* список */
+.s-list{margin:10px 0 16px; padding:0; list-style:none}
+.s-list li{display:flex; gap:10px; align-items:flex-start; color:#d8e2f1; margin:8px 0}
+.s-bullet{
+  width:8px;height:8px;border-radius:999px; margin-top:8px;
+  background:linear-gradient(135deg,#7fc1ff,#a375ff); box-shadow:0 0 10px rgba(140,160,255,.6)
+}
+
+/* кнопка */
+.s-cta{
+  margin-top:auto; display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  padding:14px 18px; width:100%; border-radius:14px; font-weight:800; color:#e8eef7;
+  background:#2a3345; border:1px solid rgba(255,255,255,.08);
+  transition:.2s;
+}
+.s-cta:hover{background:#344157}
+.s-cta svg{width:18px;height:18px}
+
+
+
+:root{
+  --cta-g1:#6a8bff; --cta-g2:#a26bff;  /* градиент кнопки/рамки */
+  --muted:#aeb8c7;
+}
+
+.cta-after-services{padding:18px 0 60px}
+.cta-wrap{
+  max-width:920px; margin:0 auto; padding:28px 24px;
+  border-radius:22px; position:relative; overflow:hidden;
+  background:
+    radial-gradient(120% 120% at 80% 10%, rgba(168,110,255,.12), transparent 55%),
+    radial-gradient(120% 120% at 10% 90%, rgba(103,141,255,.10), transparent 55%),
+    rgba(255,255,255,.03);
+  border:1px solid rgba(162,107,255,.35);
+  box-shadow:0 18px 42px rgba(0,0,0,.28);
+  text-align:center;
+  opacity:0; transform:translateY(16px);
+}
+.cta-wrap.show{opacity:1; transform:translateY(0); transition:.5s cubic-bezier(.2,.8,.2,1)}
+.cta-title{
+  margin:0 0 6px; font-weight:900; font-size:clamp(20px,3.5vw,28px);
+}
+.cta-text{margin:0 0 18px; color:var(--muted)}
+.cta-btn{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:14px 22px; border-radius:999px; color:#fff; font-weight:800;
+  background:linear-gradient(135deg,var(--cta-g1),var(--cta-g2));
+  border:0; box-shadow:0 16px 36px rgba(120,120,255,.35);
+}
+.cta-btn svg{width:18px;height:18px}
+
+/* ===== Reviews / Отзывы ===== */
+.reviews{padding:56px 0 90px}
+.reviews .container{max-width:1200px; margin:0 auto; padding:0 24px}
+.rev-title{
+  text-align:center; font-weight:900; letter-spacing:.2px;
+  font-size:clamp(28px,5vw,56px); margin:0 0 8px;
+  background:linear-gradient(135deg,#6aa0ff,#a375ff);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.rev-sub{ text-align:center; color:var(--muted); margin:0 0 26px }
+
+.r-grid{
+  display:grid; gap:22px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+@media (max-width:1024px){ .r-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:680px){ .r-grid{grid-template-columns:1fr} }
+
+.rcard{
+  border-radius:20px; padding:20px; background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+  border:1px solid rgba(255,255,255,.06); box-shadow:0 18px 46px rgba(0,0,0,.28);
+  opacity:0; transform:translateY(16px);
+}
+.rcard.show{opacity:1; transform:translateY(0); transition:.5s cubic-bezier(.2,.8,.2,1)}
+.rcard:hover{transform:translateY(-3px); transition:.25s}
+
+.r-head{ display:flex; align-items:center; gap:12px; margin-bottom:10px }
+.ava{
+  width:44px; height:44px; border-radius:50%; display:grid; place-items:center;
+  font-weight:800; color:#fff;
+  background:
+    radial-gradient(60% 60% at 30% 25%, rgba(255,255,255,.25), transparent 60%),
+    linear-gradient(135deg,#6aa0ff,#a375ff);
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+}
+.r-name{font-weight:800}
+.r-role{color:var(--muted); font-size:14px}
+.r-quote{ margin:10px 0 12px; color:#dfe5ef }
+.stars{ color:#ffd76a; display:flex; gap:2px }
+
+.qmark{
+  width:20px;height:20px; margin-right:6px; opacity:.85;
+  vertical-align:-3px;
+}
+
+
+/* ===== STATS STRIP / Цифры ===== */
+:root{
+  --muted:#aeb8c7;
+  --glass:rgba(255,255,255,.06);
+}
+.stats-strip{
+  position:relative;
+  padding:28px 0;
+  background:linear-gradient(180deg,#0e1625,#0b111a);
+  border-top:1px solid rgba(255,255,255,.06);
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.stats-strip .container{max-width:1200px;margin:0 auto;padding:0 24px}
+.stats{
+  display:grid; gap:22px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+@media (max-width:820px){ .stats{grid-template-columns:1fr; text-align:center} }
+
+.stat{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:16px 10px; border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));
+  border:1px solid var(--glass);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.02);
+  opacity:0; transform:translateY(12px);
+}
+.stat.show{opacity:1; transform:translateY(0); transition:.45s cubic-bezier(.2,.8,.2,1)}
+.stat .val{
+  font-weight:900; font-size:clamp(26px,4vw,40px); letter-spacing:.3px;
+}
+.stat .cap{color:var(--muted); margin-top:6px}
+
+/* ===== FAQ ===== */
+.faq{padding:64px 0 90px}
+.faq .container{max-width:1000px;margin:0 auto;padding:0 24px}
+.faq-title{
+  text-align:center; font-weight:900; letter-spacing:.2px;
+  font-size:clamp(28px,5vw,56px); margin:0 0 8px;
+  background:linear-gradient(135deg,#6aa0ff,#a375ff);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.faq-sub{ text-align:center; color:var(--muted); margin:0 26px 26px }
+
+/* Аккордеон */
+.faq-list{display:flex; flex-direction:column; gap:14px}
+.faq-item{
+  border:1px solid var(--glass); border-radius:16px; overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+  box-shadow:0 18px 46px rgba(0,0,0,.22);
+}
+.faq-q{
+  width:100%; display:flex; align-items:center; justify-content:space-between;
+  gap:14px; padding:18px 18px; background:transparent; border:0; color:#e7eefb;
+  font-weight:800; text-align:left; cursor:pointer;
+}
+.faq-q:focus-visible{outline:2px solid #7ea7ff; outline-offset:2px; border-radius:14px}
+
+.faq-icon{
+  width:36px;height:36px; border-radius:999px; flex:0 0 auto;
+  display:grid; place-items:center; color:#d7e5ff;
+  border:1px solid var(--glass);
+  background:rgba(8,12,20,.45); backdrop-filter:blur(8px);
+  transition:transform .25s;
+}
+.faq-item[open] .faq-icon{transform:rotate(45deg)} /* плюс → крест */
+
+.faq-a{padding:0 18px 18px}
+.faq-a > .inner{
+  overflow:hidden; height:0; transition:height .35s cubic-bezier(.2,.8,.2,1);
+}
+.faq-item[open] .faq-a > .inner{ height:auto } /* будет вычисляться JS-ом для плавности */
+
+.faq-a p{margin:12px 0 0; color:#dfe5ef; line-height:1.65}
+.faq-a ul{margin:12px 0 0 18px; color:#dfe5ef}
+
+:root{
+  --g1:#6a8bff; --g2:#a26bff;     /* градиент кнопки/рамки */
+  --muted:#aeb8c7; --glass:rgba(255,255,255,.06);
+}
+.faq-cta{padding:18px 0 60px}
+.faq-cta .container{max-width:1000px;margin:0 auto;padding:0 24px}
+.faq-cta .box{
+  padding:28px 24px; text-align:center; border-radius:22px; position:relative; overflow:hidden;
+  background:
+    radial-gradient(120% 120% at 80% 10%, rgba(168,110,255,.12), transparent 55%),
+    radial-gradient(120% 120% at 10% 90%, rgba(103,141,255,.10), transparent 55%),
+    rgba(255,255,255,.03);
+  border:1px solid rgba(162,107,255,.35);
+  box-shadow:0 18px 42px rgba(0,0,0,.28);
+  opacity:0; transform:translateY(16px);
+}
+.faq-cta .box.show{opacity:1; transform:translateY(0); transition:.5s cubic-bezier(.2,.8,.2,1)}
+.faq-cta .ttl{margin:0 0 6px; font-weight:900; font-size:clamp(20px,3.5vw,28px)}
+.faq-cta .txt{margin:0 0 18px; color:var(--muted)}
+.faq-cta .btn{
+  display:inline-flex; align-items:center; gap:10px;
+  padding:14px 22px; border-radius:999px; color:#fff; font-weight:800;
+  background:linear-gradient(135deg,var(--g1),var(--g2)); border:0;
+  box-shadow:0 16px 36px rgba(120,120,255,.35);
+}
+.faq-cta .btn svg{width:18px;height:18px}
+
+/* ===== Контакты ===== */
+.contacts{padding:56px 0 90px}
+.contacts .container{max-width:1200px;margin:0 auto;padding:0 24px}
+.c-title{
+  text-align:center; font-weight:900; letter-spacing:.2px;
+  font-size:clamp(28px,5vw,56px); margin:0 0 6px;
+  background:linear-gradient(135deg,#6aa0ff,#a375ff);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.c-sub{ text-align:center; color:var(--muted); margin:0 0 30px }
+
+.c-grid{display:grid; gap:22px; grid-template-columns:1.1fr 1fr}
+@media (max-width:980px){ .c-grid{grid-template-columns:1fr} }
+
+/* Левая колонка — карточки контактов */
+.c-left h3{margin:0 0 8px; font-size:clamp(20px,3.2vw,30px); font-weight:900; color:#fff}
+.c-left p.lead{margin:0 0 18px; color:var(--muted)}
+.c-item{
+  display:flex; align-items:center; gap:14px;
+  padding:16px 18px; border-radius:16px;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+  border:1px solid var(--glass); box-shadow:0 18px 46px rgba(0,0,0,.22);
+}
+.c-item + .c-item{margin-top:14px}
+.c-ico{
+  width:52px;height:52px;border-radius:14px; display:grid; place-items:center; flex:0 0 auto;
+  border:1px solid rgba(255,255,255,.12);
+  background:radial-gradient(60% 60% at 30% 25%, rgba(255,255,255,.22), transparent 60%),
+             linear-gradient(180deg,#1a2333,#111827);
+  color:#dfe8ff; box-shadow:0 12px 24px rgba(0,0,0,.35);
+}
+.c-ico svg{width:24px;height:24px}
+.c-meta{display:flex; flex-direction:column}
+.c-meta .label{color:var(--muted); font-size:13px}
+.c-meta .value{font-weight:700}
+
+/* Правая колонка — форма */
+.form-card{
+  border-radius:22px; padding:22px; background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+  border:1px solid var(--glass); box-shadow:0 18px 46px rgba(0,0,0,.28);
+}
+.form-title{margin:0 0 14px; font-size:26px; font-weight:900}
+.f-row{display:grid; gap:14px; grid-template-columns:1fr 1fr}
+@media (max-width:680px){ .f-row{grid-template-columns:1fr} }
+
+.input, .select, .textarea{
+  width:100%; padding:12px 14px; border-radius:12px; color:#e7eefb;
+  background:#202938; border:1px solid rgba(255,255,255,.08);
+}
+.select{appearance:none; background:#202938 url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>') no-repeat right 12px center}
+.textarea{min-height:150px; resize:vertical}
+.label{display:block; font-weight:700; margin:6px 0 6px}
+
+.submit{
+  margin-top:14px; width:100%; padding:14px 22px; border-radius:999px; border:0; color:#fff; font-weight:900;
+  background:linear-gradient(135deg,var(--g1),var(--g2)); box-shadow:0 16px 36px rgba(120,120,255,.35);
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+}
+.submit[disabled]{opacity:.7; cursor:not-allowed}
+
+.err{border-color:#ff6b6b !important;}
+
+
+/* Глобально отключим авто-расширение текста (Chrome/Android любит это делать) */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* КНОПКА ОТПРАВКИ — починка для Chrome */
+#contactForm .submit{
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+
+  /* фиксируем адекватную высоту независимо от line-height браузера */
+  min-height: 44px;
+  line-height: 1;
+
+  /* компактные отступы */
+  padding: 12px 16px;
+
+  /* единый размер текста, чтобы Chrome не «раздувал» */
+  font-size: 16px;
+
+  /* если где-то остался width:100% — на мобилке переопределим ниже */
+}
+
+/* Иконка не должна тянуть высоту */
+#contactForm .submit svg{ width:18px; height:18px; flex:0 0 18px }
+
+/* МОБИЛЬНАЯ ВЕРСИЯ — делаем кнопку компактной и по центру */
+@media (max-width: 640px){
+  #contactForm .submit{
+    width: auto !important;      /* убрать 100% ширину на телефоне */
+    max-width: 320px;            /* ограничение на длинный текст */
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+
+/* мини-тост */
+.toast{
+  position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px);
+  background:rgba(0,0,0,.7); color:#fff; padding:10px 14px; border-radius:12px; opacity:0;
+  transition:.35s; z-index:1000; border:1px solid rgba(255,255,255,.12)
+}
+.toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+/* чекбокс согласия */
+.agree{display:flex;align-items:flex-start;gap:10px;margin-top:10px;color:#cfd9ed;font-size:14px}
+.agree a{color:#8db5ff;text-decoration:underline}
+.check{
+  appearance:none;width:18px;height:18px;border-radius:4px;
+  border:1px solid rgba(255,255,255,.18); background:#202938; position:relative; margin-top:2px;
+}
+.check:checked::after{
+  content:"";position:absolute;left:3px;top:1px;width:10px;height:6px;
+  border:2px solid #fff;border-top:0;border-left:0;transform:rotate(45deg);
+}
+.check.err{outline:2px solid #ff6b6b}
+.select.err,.input.err,.textarea.err{border-color:#ff6b6b !important}
+
+:root{
+  --muted:#aeb8c7;
+  --glass:rgba(255,255,255,.06);
+  --grad1:#6aa0ff; --grad2:#a375ff;
+}
+
+.footer{
+  padding:48px 0 22px;
+  background:linear-gradient(180deg,#0c1220,#0a0f1a);
+  border-top:1px solid var(--glass);
+}
+.footer .container{max-width:1200px; margin:0 auto; padding:0 24px}
+
+/* верхняя часть */
+.f-grid{
+  display:grid; gap:28px;
+  grid-template-columns: 1.2fr 0.9fr 1fr;
+}
+@media (max-width:980px){ .f-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:640px){ .f-grid{grid-template-columns:1fr} }
+
+.brand{
+  font-size:clamp(26px,4.2vw,40px); font-weight:900; margin-bottom:10px;
+  background:linear-gradient(135deg,var(--grad1),var(--grad2));
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+}
+.f-text{color:#dfe5ef; line-height:1.7; margin:0 0 12px}
+.made{
+  color:#dfe5ef; display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.made .heart{color:#ff6b8b}
+.made .code{color:#86b2ff}
+
+/* быстрые ссылки */
+.f-title{
+  font-weight:900; font-size:24px; margin:0 0 10px;
+}
+.f-links{display:flex; flex-direction:column; gap:10px}
+.f-links a{color:#dfe5ef}
+.f-links a:hover{text-decoration:underline}
+
+/* контакты */
+.f-contact{display:flex; flex-direction:column; gap:12px}
+.dotline{display:flex; align-items:center; gap:10px}
+.dot{
+  width:10px;height:10px;border-radius:999px;background:#69e27c;
+  box-shadow:0 0 10px rgba(105,226,124,.6);
+}
+
+/* разделитель и нижняя строка */
+.f-divider{margin:26px 0 14px; height:1px; background:var(--glass)}
+.f-bottom{display:flex; align-items:center; gap:12px; justify-content:space-between; flex-wrap:wrap}
+.copy{color:#9fb0c7}
+
+/* теги стека справа и кнопка вверх */
+.tags{display:flex; gap:10px; flex-wrap:wrap}
+.tag{
+  padding:7px 11px; border-radius:999px; font-weight:700; font-size:13px;
+  border:1px solid var(--glass); color:#cfe3ff; background:rgba(255,255,255,.03);
+}
+.to-top{
+  width:46px;height:46px;border-radius:999px; display:grid; place-items:center;
+  border:1px solid var(--glass); background:#202938; color:#e7eefb;
+}
+.to-top svg{width:20px;height:20px}
+.to-top:hover{background:#2a3447}
+
+</style>
+</head>
+<body>
+
+<!-- =========================
+     Блок 1 — Хедер/Меню
+     ========================= -->
+<header class="header">
+  <div class="container">
+    <div class="header-row">
+      <div class="brand">
+        <span>Mishalovo<span style="background:linear-gradient(135deg,var(--grad-1),var(--grad-2));-webkit-background-clip:text;background-clip:text;color:transparent;"></span></span>
+        <span class="dot" aria-hidden="true"></span>
+      </div>
+
+      <nav class="nav" aria-label="Главное меню">
+        <a href="#home">Главная</a>
+        <a href="#about">О себе</a>
+        <a href="#skills">Навыки</a>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#services">Услуги</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contacts">Контакты</a>
+        <a href="#contacts" class="cta">Заказать проект</a>
+      </nav>
+
+      <button class="burger" id="burger" aria-label="Открыть меню">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Мобильная шторка -->
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <div class="msheet">
+    <div class="brand" style="margin-bottom:6px">
+      <span>Mishalovo<span style="background:linear-gradient(135deg,var(--grad-1),var(--grad-2));-webkit-background-clip:text;background-clip:text;color:transparent;"></span></span>
+      <span class="dot"></span>
+    </div>
+    <a href="#home">Главная</a>
+    <a href="#about">О себе</a>
+    <a href="#skills">Навыки</a>
+    <a href="#portfolio">Портфолио</a>
+    <a href="#services">Услуги</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contacts">Контакты</a>
+    <a href="#contacts" class="cta">Заказать проект</a>
+    <button class="burger" id="closeMenu" style="position:absolute;top:14px;right:14px" aria-label="Закрыть меню">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 6l12 12M18 6l-12 12"/>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<!-- =========================
+     Блок 2 — Hero (фотография/секция)
+     ========================= -->
+<section class="hero" id="home" aria-label="Главный экран">
+  <div class="container hero-in">
+    <!-- Правая — сцена с кругами (на мобилке идёт первой) -->
+    <div class="scene" aria-hidden="true">
+      <div class="rings">
+        <span class="ring r1"></span>
+        <span class="ring r2"></span>
+      </div>
+      <div class="tile">
+        <!-- Иконка </> -->
+        <svg viewBox="0 0 64 64" stroke="url(#g)" stroke-width="3.5" fill="none">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#5B8BFF"/>
+              <stop offset="100%" stop-color="#A76BFF"/>
+            </linearGradient>
+          </defs>
+          <path d="M24 22l-12 10 12 10M40 22l12 10-12 10M34 18l-6 28"/>
+        </svg>
+      </div>
+      <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Левая — контент -->
+    <div>
+      <div class="h-eyebrow">Портфолио • Веб • Боты </div>
+      <h1 class="h-title">Минич Михаил</h1>
+      <div class="h-role">Full-Stack Разработчик</div>
+
+      <p class="h-desc">Создаю современные веб-сайты, Telegram-боты и мобильные приложения.</p>
+      <p class="h-desc">Превращаю идеи в цифровые решения с помощью передовых технологий и креативного подхода.</p>
+
+      <div class="h-actions">
+        <a href="#contacts" class="btn btn-primary">
+          <!-- пузырь чата -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8z"/>
+          </svg> 
+          Обсудить проект
+        </a>
+        <a href="#portfolio" class="btn btn-ghost">Посмотреть работы</a>
+      </div>
+
+      <div class="h-social" aria-label="Социальные сети">
+        <!-- TG -->
+        <a class="soc" href="https://t.me/mishalovo" aria-label="Telegram">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M22 3L2 11l6.5 2.3L19 6l-8.5 8.3V21l3.2-3.2" />
+          </svg>
+        </a>
+        <!-- GitHub
+        <a class="soc" href="#" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.9.58.11.79-.26.79-.57v-2.1c-3.2.71-3.87-1.37-3.87-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.23 1.8 1.23 1.05 1.8 2.76 1.28 3.44.98.11-.77.41-1.28.74-1.58-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.18.93-.26 1.93-.39 2.93-.4 1 .01 2 .14 2.93.4 2.22-1.49 3.2-1.18 3.2-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.39-5.25 5.68.42.36.79 1.06.79 2.14v3.18c0 .31.21.69.8.57A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/>
+          </svg>
+        </a> -->
+        <!-- LinkedIn -->
+        <!-- <a class="soc" href="#" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M4.98 3.5C4.98 4.88 3.88 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5v15H0zM8 8h4.8v2.1h.07c.67-1.26 2.3-2.6 4.73-2.6C21.6 7.5 24 9.57 24 13.7V23H19v-7.8c0-1.86-.03-4.26-2.6-4.26-2.6 0-3 2.03-3 4.12V23H8z"/>
+          </svg>
+        </a> -->
+        <!-- Email -->
+        <!-- <a class="soc" href="mishalovo232@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M3 5h18v14H3z"/><path d="M3 7l9 6 9-6"/>
+          </svg>
+        </a> -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container about-grid">
+
+    <!-- Левая колонка -->
+    <div>
+      <h2 class="sec-title">Обо мне</h2>
+      <p class="lead">Я опытный разработчик с более чем 5-летним стажем в создании веб-приложений, Telegram ботов и мобильных решений.</p>
+      <p class="lead">Специализируюсь на современных технологиях и всегда стремлюсь к созданию высококачественного кода.</p>
+
+      <!-- Статы -->
+      <div class="stats">
+        <div class="stat">
+          <div class="icon blue" aria-hidden="true">
+            <!-- award -->
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 15a6 6 0 1 0-6-6 6 6 0 0 0 6 6Z"/>
+              <path d="M9 21v-5l3 2 3-2v5l-3-2-3 2z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="num" data-count="5">5+</div>
+            <div class="cap">Лет опыта</div>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="icon purple" aria-hidden="true">
+            <!-- briefcase -->
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>
+              <rect x="3" y="6" width="18" height="14" rx="2"/>
+              <path d="M3 12h18"/>
+            </svg>
+          </div>
+          <div>
+            <div class="num" data-count="150">150+</div>
+            <div class="cap">Проектов</div>
+          </div>
+        </div>
+
+        <div class="stat">
+          <div class="icon green" aria-hidden="true">
+            <!-- users -->
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div>
+            <div class="num" data-count="80">80+</div>
+            <div class="cap">Клиентов</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Чипы технологий -->
+      <div class="chips">
+        <span class="chip">React</span>
+        <span class="chip">Node.js</span>
+        <span class="chip">Python</span>
+        <span class="chip">Telegram API</span>
+        <span class="chip">PostgreSQL</span>
+        <span class="chip">MongoDB</span>
+      </div>
+    </div>
+
+    <!-- Правая колонка -->
+    <div class="about-media">
+      <span class="corner-dot left" aria-hidden="true"></span>
+      <div class="media-card">
+        <img src="about.jpg" alt="Рабочий процесс / lifestyle фото" />
+        <span class="floating-chip" title="Код">
+          <!-- </> -->
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13 5l-2 14"/>
+          </svg>
+        </span>
+      </div>
+      <span class="corner-dot br" aria-hidden="true"></span>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="tech" id="skills">
+  <div class="container">
+    <h2 class="tech-title">Технологии</h2>
+    <p class="tech-sub">Мой технологический стек для создания современных решений</p>
+
+    <div class="tech-grid">
+
+      <!-- Frontend -->
+      <article class="tcard" aria-label="Frontend">
+        <div class="thead"><span class="dot front"></span><span>Frontend</span></div>
+
+        <div class="skill">
+          <div class="s-row">
+            <div class="s-left">
+              <span class="badge react"  style="--d:60ms">⚛️</span>
+              <span>React</span>
+            </div>
+            <span class="pct s-val" data-target="95">0%</span>
+          </div>
+          <div class="bar"><span class="fill front" data-fill="95"></span></div>
+        </div>
+
+        <div class="skill">
+          <div class="s-row">
+            <div class="s-left">
+              <span class="badge vue"    style="--d:120ms">💚</span>
+              <span>Vue.js</span>
+            </div>
+            <span class="pct s-val" data-target="90">0%</span>
+          </div>
+          <div class="bar"><span class="fill front" data-fill="90"></span></div>
+        </div>
+
+        <div class="skill">
+          <div class="s-row">
+            <div class="s-left">
+              <span class="badge ts"     style="--d:180ms">🔷</span>
+              <span>TypeScript</span>
+            </div>
+            <span class="pct s-val" data-target="88">0%</span>
+          </div>
+          <div class="bar"><span class="fill front" data-fill="88"></span></div>
+        </div>
+
+        <div class="skill">
+          <div class="s-row">
+            <div class="s-left">
+              <span class="badge next"   style="--d:240ms">⚡</span>
+              <span>Next.js</span>
+            </div>
+            <span class="pct s-val" data-target="85">0%</span>
+          </div>
+          <div class="bar"><span class="fill front" data-fill="85"></span></div>
+        </div>
+      </article>
+
+      <!-- Backend -->
+      <article class="tcard" aria-label="Backend">
+        <div class="thead"><span class="dot back"></span><span>Backend</span></div>
+
+        <div class="skill">
+          <div class="s-row">
+            <div class="s-left">
+              <span class="badge node"   style="--d:60ms">🟢</span>
+              <span>Node.js</span>
+            </div>
+            <span class="pct s-val" data-target="92">0%</span>
+          </div>
+          <div class="bar"><span class="fill back" data-fill="92"></span></div>
+        </div>
+
+        <div class="skill">
+          <div class="s-row">
+            <div class="s-left">
+              <span class="badge python" style="--d:120ms">🐍</span>
+              <span>Python</span>
+            </div>
+            <span class="pct s-val" data-target="88">0%</span>
+          </div>
+          <div class="bar"><span class="fill back" data-fill="88"></span></div>
+        </div>
+
+        <div class="skill">
+          <div class="s-row">
+            <div class="s-left">
+              <span class="badge pgsql"  style="--d:180ms">🐘</span>
+              <span>PostgreSQL</span>
+            </div>
+            <span class="pct s-val" data-target="85">0%</span>
+          </div>
+          <div class="bar"><span class="fill back" data-fill="85"></span></div>
+        </div>
+
+        <div class="skill">
+          <div class="s-row">
+            <div class="s-left">
+              <span class="badge mongo"  style="--d:240ms">🌿</span>
+              <span>MongoDB</span>
+            </div>
+            <span class="pct s-val" data-target="80">0%</span>
+          </div>
+          <div class="bar"><span class="fill back" data-fill="80"></span></div>
+        </div>
+      </article>
+
+      <!-- Боты & API -->
+      <article class="tcard" aria-label="Боты и API">
+        <div class="thead"><span class="dot bots"></span><span>Боты &amp; API</span></div>
+
+        <div class="skill">
+          <div class="s-row">
+            <div class="s-left">
+              <span class="badge tg"     style="--d:60ms">📲</span>
+              <span>Telegram API</span>
+            </div>
+            <span class="pct s-val" data-target="95">0%</span>
+          </div>
+          <div class="bar"><span class="fill bots" data-fill="95"></span></div>
+        </div>
+
+        <div class="skill">
+          <div class="s-row">
+            <div class="s-left">
+              <span class="badge rest"   style="--d:120ms">🔌</span>
+              <span>REST API</span>
+            </div>
+            <span class="pct s-val" data-target="90">0%</span>
+          </div>
+          <div class="bar"><span class="fill bots" data-fill="90"></span></div>
+        </div>
+
+        <div class="skill">
+          <div class="s-row">
+            <div class="s-left">
+              <span class="badge gql"    style="--d:180ms">🧬</span>
+              <span>GraphQL</span>
+            </div>
+            <span class="pct s-val" data-target="75">0%</span>
+          </div>
+          <div class="bar"><span class="fill bots" data-fill="75"></span></div>
+        </div>
+
+        <div class="skill">
+          <div class="s-row">
+            <div class="s-left">
+              <span class="badge ws"     style="--d:240ms">🔁</span>
+              <span>WebSocket</span>
+            </div>
+            <span class="pct s-val" data-target="80">0%</span>
+          </div>
+          <div class="bar"><span class="fill bots" data-fill="80"></span></div>
+        </div>
+      </article>
+    </div>
+
+    <div style="display:flex;justify-content:center;margin-top:26px;">
+      <div style="display:inline-flex;align-items:center;gap:10px;border:1px solid var(--glass);padding:12px 18px;border-radius:999px;background:rgba(255,255,255,.03);color:#cfe3ff;">
+        <span style="width:10px;height:10px;border-radius:10px;background:#79e2ae;box-shadow:0 0 10px rgba(121,226,174,.6)"></span>
+        Постоянно изучаю новые технологии
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="portfolio" id="portfolio">
+  <div class="container">
+    <h2 class="port-title">Портфолио</h2>
+    <p class="port-sub">Некоторые из моих последних работ и проектов</p>
+
+    <div class="port-grid">
+      <!-- Сайт 1 -->
+      <article class="pcard">
+        <div class="p-media">
+          <img src="site-1.jpg" alt="breezespb">
+          <div class="act">
+            <!-- Просмотр кейса
+            <a class="abtn" href="case-ecommerce.html" title="Просмотр">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </a>
+            Репозиторий -->
+            <!-- <a class="abtn" href="https://github.com/you/ecommerce" target="_blank" rel="noopener" title="Код">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.9.58.11.79-.26.79-.57v-2.1c-3.2.71-3.87-1.37-3.87-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.23 1.8 1.23 1.05 1.8 2.76 1.28 3.44.98.11-.77.41-1.28.74-1.58-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.18.93-.26 1.93-.39 2.93-.4 1 .01 2 .14 2.93.4 2.22-1.49 3.2-1.18 3.2-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.39-5.25 5.68.42.36.79 1.06.79 2.14v3.18c0 .31.21.69.8.57A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+            </a> -->
+            <!-- Демо -->
+            <a class="abtn" href="https://breezespb.ru/" target="_blank" rel="noopener" title="Демо">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="p-body">
+          <h3 class="p-title">breezespb</h3>
+          <p class="p-desc">Аренда яхт и катеров</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">SQLite</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Сайт 2 -->
+      <article class="pcard">
+        <div class="p-media">
+          <img src="site-2.jpg" alt="simple-plants">
+          <div class="act">
+            <!-- <a class="abtn" href="case-landing.html" title="Просмотр">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </a>
+            <a class="abtn" href="https://github.com/you/ai-landing" target="_blank" rel="noopener" title="Код">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.9.58.11.79-.26.79-.57v-2.1c-3.2.71-3.87-1.37-3.87-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.23 1.8 1.23 1.05 1.8 2.76 1.28 3.44.98.11-.77.41-1.28.74-1.58-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.18.93-.26 1.93-.39 2.93-.4 1 .01 2 .14 2.93.4 2.22-1.49 3.2-1.18 3.2-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.39-5.25 5.68.42.36.79 1.06.79 2.14v3.18c0 .31.21.69.8.57A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+            </a> -->
+            <a class="abtn" href="https://simple-plants.ru/?utm_source=referest.ru&utm_medium=modal&utm_campaign=external_link" target="_blank" rel="noopener" title="Демо">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="p-body">
+          <h3 class="p-title">simple-plants</h3>
+          <p class="p-desc">ОЗЕЛЕНИМ ВАШ ИНТЕРЬЕР ПОД КЛЮЧ</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">TypeScript</span>
+            <span class="tag">PostgreSQL</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Бот 1 -->
+      <article class="pcard">
+        <div class="p-media">
+          <img src="bot-1.jpg" alt="Умный бот с использованием ИИ для анализа еды">
+          <div class="act">
+            <!-- <a class="abtn" href="case-telegram-automation.html" title="Просмотр">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </a>
+            <a class="abtn" href="https://github.com/you/telegram-automation-bot" target="_blank" rel="noopener" title="Код">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.9.58.11.79-.26.79-.57v-2.1c-3.2.71-3.87-1.37-3.87-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.23 1.8 1.23 1.05 1.8 2.76 1.28 3.44.98.11-.77.41-1.28.74-1.58-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.18.93-.26 1.93-.39 2.93-.4 1 .01 2 .14 2.93.4 2.22-1.49 3.2-1.18 3.2-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.39-5.25 5.68.42.36.79 1.06.79 2.14v3.18c0 .31.21.69.8.57A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+            </a> -->
+            <a class="abtn" href="https://t.me/SostavGuruBot" target="_blank" rel="noopener" title="Открыть в Telegram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3L2 11l6.5 2.3L19 6l-8.5 8.3V21l3.2-3.2"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="p-body">
+          <h3 class="p-title">Telegram-бот Анализа еды</h3>
+          <p class="p-desc">Умный бот с использованием ИИ для анализа еды</p>
+          <div class="tags">
+            <span class="tag">Node js </span>
+            <span class="tag">Telegram API</span>
+            <span class="tag">SQLite3</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Бот 2 -->
+      <article class="pcard">
+        <div class="p-media">
+          <img src="bot-2.jpg" alt="Jsoncleaner — трасформация json файлов">
+          <div class="act">
+            <!-- <a class="abtn" href="case-support-bot.html" title="Просмотр">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </a>
+            <a class="abtn" href="https://github.com/you/support-bot" target="_blank" rel="noopener" title="Код">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.9.58.11.79-.26.79-.57v-2.1c-3.2.71-3.87-1.37-3.87-1.37-.53-1.35-1.3-1.71-1.3-1.71-1.07-.73.08-.72.08-.72 1.18.08 1.8 1.23 1.8 1.23 1.05 1.8 2.76 1.28 3.44.98.11-.77.41-1.28.74-1.58-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.47.11-3.06 0 0 .98-.31 3.2 1.18.93-.26 1.93-.39 2.93-.4 1 .01 2 .14 2.93.4 2.22-1.49 3.2-1.18 3.2-1.18.63 1.59.23 2.77.11 3.06.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.39-5.25 5.68.42.36.79 1.06.79 2.14v3.18c0 .31.21.69.8.57A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+            </a> -->
+            <a class="abtn" href="https://t.me/Jsoncleaner_bot" target="_blank" rel="noopener" title="Открыть в Telegram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3L2 11l6.5 2.3L19 6l-8.5 8.3V21l3.2-3.2"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="p-body">
+          <h3 class="p-title">Jsoncleaner</h3>
+          <p class="p-desc">Бот для разбора json файлов</p>
+          <div class="tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">Telegraf</span>
+            <!-- <span class="tag">Redis</span> -->
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Кнопка "Смотреть все работы" -->
+    <div class="more-wrap">
+      <a class="more-btn" href="/projects.html">
+        Смотреть все работы
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M7 17l10-10"/><path d="M7 7h10v10"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="services" id="services">
+  <div class="container">
+    <h2 class="s-title">Услуги</h2>
+    <p class="s-sub">Полный спектр услуг для воплощения ваших идей в цифровой реальности</p>
+
+    <div class="s-grid">
+      <!-- Веб-разработка -->
+      <article class="scard">
+        <div>
+          <div class="s-head">
+            <div class="s-ico" aria-hidden="true">
+              <!-- globe -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 0 0 20M12 2a15.3 15.3 0 0 1 0 20"/>
+              </svg>
+            </div>
+            <h3 class="s-name">Веб-разработка</h3>
+          </div>
+          <p class="s-desc">Создание современных веб-сайтов и приложений</p>
+          <div class="s-price">от 5,000₽ <small>/ проект</small></div>
+          <ul class="s-list">
+            <li><span class="s-bullet"></span>Адаптивная верстка</li>
+            <li><span class="s-bullet"></span>SEO-оптимизация</li>
+            <li><span class="s-bullet"></span>Быстрая загрузка</li>
+          </ul>
+        </div>
+        <a class="s-cta" href="#contacts">Заказать
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l10-10"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </article>
+
+      <!-- Telegram Боты -->
+      <article class="scard">
+        <div>
+          <div class="s-head">
+            <div class="s-ico" aria-hidden="true">
+              <!-- chat -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8z"/>
+              </svg>
+            </div>
+            <h3 class="s-name">Telegram Боты</h3>
+          </div>
+          <p class="s-desc">Разработка умных ботов для автоматизации</p>
+          <div class="s-price">от 3,000₽ <small>/ проект</small></div>
+          <ul class="s-list">
+            <li><span class="s-bullet"></span>Интеграция с API</li>
+            <li><span class="s-bullet"></span>Базы данных</li>
+            <li><span class="s-bullet"></span>Аналитика</li>
+          </ul>
+        </div>
+        <a class="s-cta" href="#contacts">Заказать
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l10-10"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </article>
+
+      <!-- Автоматизация процессов -->
+      <article class="scard">
+        <div>
+          <div class="s-head">
+            <div class="s-ico" aria-hidden="true">
+              <!-- cog -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.65 1.65 0 0 0 15 19.4a1.65 1.65 0 0 0-1 .6l-.09.1a2 2 0 1 1-3 0l-.09-.1a1.65 1.65 0 0 0-1-.6 1.65 1.65 0 0 0-1.82-.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-.6-1l-.1-.09a2 2 0 1 1 0-3l.1-.09a1.65 1.65 0 0 0 .6-1A1.65 1.65 0 0 0 4.6 4.6l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6c.37 0 .73-.13 1-.6l.09-.1a2 2 0 1 1 3 0l.09.1c.27.47.63.6 1 .6a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06c-.47.27-.6.63-.6 1 0 .37.13.73.6 1l.06.09a2 2 0 1 1 0 3l-.06.09c-.47.27-.6.63-.6 1Z"/>
+              </svg>
+            </div>
+            <h3 class="s-name">Автоматизация процессов</h3>
+          </div>
+          <p class="s-desc">Скрипты, интеграции и уведомления для рутины</p>
+          <div class="s-price">от 15,000₽ <small>/ проект</small></div>
+          <ul class="s-list">
+            <li><span class="s-bullet"></span>Парсеры, интеграции n8n</li>
+            <li><span class="s-bullet"></span>Регламенты и сценарии</li>
+            <li><span class="s-bullet"></span>Уведомления/отчеты</li>
+          </ul>
+        </div>
+        <a class="s-cta" href="#contacts">Заказать
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l10-10"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </article>
+
+      <!-- Интеграции & API -->
+      <article class="scard">
+        <div>
+          <div class="s-head">
+            <div class="s-ico" aria-hidden="true">
+              <!-- plug -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22v-5"/><path d="M9 7V2"/><path d="M15 7V2"/><rect x="7" y="7" width="10" height="7" rx="2"/><path d="M5 10h14"/>
+              </svg>
+            </div>
+            <h3 class="s-name">Интеграции &amp; API</h3>
+          </div>
+          <p class="s-desc">Связь сервисов: CRM/1С, REST/GraphQL, вебхуки</p>
+          <div class="s-price">от 15,000₽ <small>/ проект</small></div>
+          <ul class="s-list">
+            <li><span class="s-bullet"></span>REST/GraphQL</li>
+            <li><span class="s-bullet"></span>CRM, платежи, почта</li>
+            <li><span class="s-bullet"></span>Вебхуки/очереди</li>
+          </ul>
+        </div>
+        <a class="s-cta" href="#contacts">Заказать
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l10-10"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </article>
+
+      <!-- AI-интеграции -->
+      <article class="scard">
+        <div>
+          <div class="s-head">
+            <div class="s-ico" aria-hidden="true">
+              <!-- sparkles -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M5 3l2 4 4 2-4 2-2 4-2-4-4-2 4-2 2-4z" transform="translate(5 1) scale(.6)"/>
+                <path d="M12 6l1.5 3 3 1.5-3 1.5L12 15l-1.5-3L7.5 11.5 10.5 10 12 6z"/>
+              </svg>
+            </div>
+            <h3 class="s-name">AI-интеграции</h3>
+          </div>
+          <p class="s-desc">ChatGPT/LLM в ваши продукты: генерация, классификация</p>
+          <div class="s-price">от 10,000₽ <small>/ проект</small></div>
+          <ul class="s-list">
+            <li><span class="s-bullet"></span>Промт-инжиниринг</li>
+            <li><span class="s-bullet"></span>Обработка медиа</li>
+            <li><span class="s-bullet"></span>LLM-агенты</li>
+          </ul>
+        </div>
+        <a class="s-cta" href="#contacts">Заказать
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l10-10"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </article>
+
+      <!-- Поддержка и развитие -->
+      <article class="scard">
+        <div>
+          <div class="s-head">
+            <div class="s-ico" aria-hidden="true">
+              <!-- life ring -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/>
+                <path d="M4.93 4.93l4.24 4.24M14.83 14.83l4.24 4.24M4.93 19.07l4.24-4.24M14.83 9.17l4.24-4.24"/>
+              </svg>
+            </div>
+            <h3 class="s-name">Поддержка и развитие</h3>
+          </div>
+          <p class="s-desc">Сопровождение, мониторинг, доработки</p>
+          <div class="s-price">от 10,000₽ <small>/ мес</small></div>
+          <ul class="s-list">
+            <li><span class="s-bullet"></span>SLA и мониторинг</li>
+            <li><span class="s-bullet"></span>Резервные копии</li>
+            <li><span class="s-bullet"></span>План развития</li>
+          </ul>
+        </div>
+        <a class="s-cta" href="#contacts">Заказать
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l10-10"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA: Не нашли нужную услугу? -->
+<section class="cta-after-services">
+  <div class="container">
+    <div class="cta-wrap" id="cta-custom">
+      <h3 class="cta-title">Не нашли нужную услугу?</h3>
+      <p class="cta-text">Обсудим ваш проект индивидуально и найдём оптимальное решение</p>
+      <a href="#contacts" class="cta-btn">
+        Обсудить проект
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M7 17l10-10"/><path d="M7 7h10v10"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Отзывы -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <h2 class="rev-title">Отзывы</h2>
+    <p class="rev-sub">Что говорят мои клиенты о работе со мной</p>
+
+    <div class="r-grid">
+
+      <article class="rcard" data-stars="5">
+        <div class="r-head">
+          <div class="ava" aria-hidden="true">Н</div>
+          <div>
+            <div class="r-name">Наталья Ершова</div>
+            <div class="r-role">Владелица интернет-магазина</div>
+          </div>
+        </div>
+        <p class="r-quote">
+          <img class="qmark" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23aeb8c7' d='M7 11h3V5H6v6h1Zm0 2h3v3H7v-3Zm7-2h3V5h-4v6h1Zm0 2h3v3h-3v-3Z'/%3E%3C/svg%3E" alt="">
+          За 3 недели получили полностью рабочий магазин с интеграцией оплаты и складов. Скорость и качество — супер!
+        </p>
+        <div class="stars" aria-label="Оценка"></div>
+      </article>
+
+      <article class="rcard" data-stars="5">
+        <div class="r-head">
+          <div class="ava" aria-hidden="true">А</div>
+          <div>
+            <div class="r-name">Минич Михаил</div>
+            <div class="r-role">Сооснователь стартапа</div>
+          </div>
+        </div>
+        <p class="r-quote">
+          <img class="qmark" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23aeb8c7' d='M7 11h3V5H6v6h1Zm0 2h3v3H7v-3Zm7-2h3V5h-4v6h1Zm0 2h3v3h-3v-3Z'/%3E%3C/svg%3E" alt="">
+          Подключили ИИ-модели к нашему приложению. Помог с архитектурой и деплоем — всё чётко и по срокам.
+        </p>
+        <div class="stars" aria-label="Оценка"></div>
+      </article>
+
+      <article class="rcard" data-stars="4">
+        <div class="r-head">
+          <div class="ava" aria-hidden="true">Д</div>
+          <div>
+            <div class="r-name">Дарья Климова</div>
+            <div class="r-role">Маркетолог, агентство</div>
+          </div>
+        </div>
+        <p class="r-quote">
+          <img class="qmark" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23aeb8c7' d='M7 11h3V5H6v6h1Zm0 2h3v3H7v-3Zm7-2h3V5h-4v6h1Zm0 2h3v3h-3v-3Z'/%3E%3C/svg%3E" alt="">
+          Сделали Telegram-бота для лидогенерации. Удобная админка и аналитика. Конверсия выросла на 27%.
+        </p>
+        <div class="stars" aria-label="Оценка"></div>
+      </article>
+
+      <article class="rcard" data-stars="5">
+        <div class="r-head">
+          <div class="ava" aria-hidden="true">И</div>
+          <div>
+            <div class="r-name">Игорь Савин</div>
+            <div class="r-role">Руководитель фитнес-студии</div>
+          </div>
+        </div>
+        <p class="r-quote">
+          <img class="qmark" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23aeb8c7' d='M7 11h3V5H6v6h1Zm0 2h3v3H7v-3Zm7-2h3V5h-4v6h1Zm0 2h3v3h-3v-3Z'/%3E%3C/svg%3E" alt="">
+          Запись клиентов через бота + платежи. Перестали теряться заявки, стало проще считать загрузку залов.
+        </p>
+        <div class="stars" aria-label="Оценка"></div>
+      </article>
+
+      <article class="rcard" data-stars="5">
+        <div class="r-head">
+          <div class="ava" aria-hidden="true">Е</div>
+          <div>
+            <div class="r-name">Елена Морозова</div>
+            <div class="r-role">Клиника, главврач</div>
+          </div>
+        </div>
+        <p class="r-quote">
+          <img class="qmark" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23aeb8c7' d='M7 11h3V5H6v6h1Zm0 2h3v3H7v-3Zm7-2h3V5h-4v6h1Zm0 2h3v3h-3v-3Z'/%3E%3C/svg%3E" alt="">
+          Сайт клиники с личным кабинетом и формами согласий. Доработки закрываются быстро, на связи 24/7.
+        </p>
+        <div class="stars" aria-label="Оценка"></div>
+      </article>
+
+      <article class="rcard" data-stars="4">
+        <div class="r-head">
+          <div class="ava" aria-hidden="true">С</div>
+          <div>
+            <div class="r-name">Сергей Волков</div>
+            <div class="r-role">Продавец маркетплейса</div>
+          </div>
+        </div>
+        <p class="r-quote">
+          <img class="qmark" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23aeb8c7' d='M7 11h3V5H6v6h1Zm0 2h3v3H7v-3Zm7-2h3V5h-4v6h1Zm0 2h3v3h-3v-3Z'/%3E%3C/svg%3E" alt="">
+          Авто-сбор отчётов и уведомления в Telegram. Экономит кучу времени, ошибок стало меньше.
+        </p>
+        <div class="stars" aria-label="Оценка"></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ЦИФРЫ -->
+<section class="stats-strip" id="stats">
+  <div class="container">
+    <div class="stats">
+      <div class="stat">
+        <div class="val counter" data-to="98" data-suffix="%">0%</div>
+        <div class="cap">Довольных клиентов</div>
+      </div>
+      <div class="stat">
+        <div class="val counter" data-to="24" data-suffix="ч">0ч</div>
+        <div class="cap">Среднее время ответа</div>
+      </div>
+      <div class="stat">
+        <div class="val counter" data-to="100" data-suffix="%">0%</div>
+        <div class="cap">Проектов в срок</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <h2 class="faq-title">Часто задаваемые вопросы</h2>
+    <p class="faq-sub">Ответы на популярные вопросы о разработке и сотрудничестве</p>
+
+    <div class="faq-list" data-accordion="single">
+      <!-- 1 -->
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>Сколько времени занимает разработка сайта?</span>
+          <span class="faq-icon" aria-hidden="true">
+            <!-- плюс -->
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </span>
+        </summary>
+        <div class="faq-a"><div class="inner">
+          <p>Лендинг — 1–2 недели, корпоративный сайт — 3–5 недель, интернет-магазин — 4–8 недель. Срок зависит от объёма страниц, интеграций и скорости согласований.</p>
+        </div></div>
+      </details>
+
+      <!-- 2 -->
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>Какие технологии вы используете?</span>
+          <span class="faq-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <div class="faq-a"><div class="inner">
+          <p>Frontend: React/Next.js, TypeScript. Backend: Node.js/Express, Python (FastAPI). БД: PostgreSQL/MongoDB. Интеграции: REST/GraphQL, Telegram API.</p>
+        </div></div>
+      </details>
+
+      <!-- 3 -->
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>Как строится процесс работы и коммуникации?</span>
+          <span class="faq-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <div class="faq-a"><div class="inner">
+          <p>Бриф → оценка → этапы и сроки → дизайн/прототип → разработка по спринтам → тестирование → запуск. Общение в Telegram/WhatsApp, отчёт раз в 2–3 дня.</p>
+        </div></div>
+      </details>
+
+      <!-- 4 -->
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>Сколько стоит проект и как формируется бюджет?</span>
+          <span class="faq-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <div class="faq-a"><div class="inner">
+          <p>Цена зависит от функционала, дизайна и интеграций. Фиксируем смету перед стартом, возможна почасовая модель для открытых задач. Предоплат нет, оплата делится на несколько частей по этапам выполнения. </p>
+        </div></div>
+      </details>
+
+      <!-- 5 -->
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>Можете доработать уже существующий сайт или бота?</span>
+          <span class="faq-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <div class="faq-a"><div class="inner">
+          <p>Да. Проведу аудит кода, предложу план работ и возьму поддержку: исправления, оптимизация, новые функции, миграции на современный стек.</p>
+        </div></div>
+      </details>
+
+      <!-- 6 -->
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>Делаете SEO и быструю загрузку?</span>
+          <span class="faq-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <div class="faq-a"><div class="inner">
+          <p>Да: семантическая разметка, sitemap/robots, метатеги, lazy-loading, оптимизация изображений и кода. Нацеливаемся на 90+ в Google Lighthouse.</p>
+        </div></div>
+      </details>
+
+      <!-- 7 -->
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>Как обеспечивается безопасность данных и доступов?</span>
+          <span class="faq-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <div class="faq-a"><div class="inner">
+          <p>HTTPS, хранение секретов в .env/Secret Manager, ограниченные роли, бэкапы, логирование. Доступы передаются по принципу «минимально необходимого».</p>
+        </div></div>
+      </details>
+
+      <!-- 8 -->
+      <details class="faq-item">
+        <summary class="faq-q">
+          <span>Что с правами на код и поддержкой после запуска?</span>
+          <span class="faq-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          </span>
+        </summary>
+        <div class="faq-a"><div class="inner">
+          <p>Код и доступы передаются заказчику в репозиторий. Предусмотрена поддержка: фикс-пакеты часов в месяц или по запросу, SLA по договорённости.</p>
+        </div></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- CTA ПОД FAQ -->
+<section class="faq-cta">
+  <div class="container">
+    <div class="box" id="faqCtaBox">
+      <h3 class="ttl">Не нашли ответ на свой вопрос?</h3>
+      <p class="txt">Свяжитесь со мной напрямую, и я с радостью отвечу на все ваши вопросы</p>
+      <a href="#contacts" class="btn">
+        Задать вопрос
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M7 17l10-10"/><path d="M7 7h10v10"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- КОНТАКТЫ -->
+<section class="contacts" id="contacts">
+  <div class="container">
+    <h2 class="c-title">Контакты</h2>
+    <p class="c-sub">Готов воплотить ваши идеи в жизнь</p>
+
+    <div class="c-grid">
+      <!-- Левая колонка -->
+      <div class="c-left">
+        <h3>Давайте обсудим ваш проект</h3>
+        <p class="lead">Готов помочь воплотить ваши идеи в жизнь. Свяжитесь со мной любым удобным способом, и обсудим детали.</p>
+
+        <div class="c-item">
+          <div class="c-ico">
+            <!-- mail -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+          </div>
+          <div class="c-meta">
+            <span class="label">Email</span>
+            <span class="value">mishalovo232@gmail.com</span>
+          </div>
+        </div>
+
+        <!-- <div class="c-item">
+          <div class="c-ico"> -->
+            <!-- phone -->
+            <!-- <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9a16 16 0 0 0 7 7l.54-.3a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="c-meta">
+            <span class="label">Телефон</span>
+            <span class="value">+7 (999) 123-45-67</span>
+          </div>
+        </div> -->
+
+        <div class="c-item">
+          <div class="c-ico">
+            <!-- telegram bubble -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3L2 11l6.5 2.3L19 6l-8.5 8.3V21l3.2-3.2"/></svg>
+          </div>
+          <div class="c-meta">
+            <span class="label">Telegram</span>
+            <span class="value">@mishalovo</span>
+          </div>
+        </div>
+
+        <div class="c-item">
+          <div class="c-ico">
+            <!-- map pin -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-4.35-6-10a6 6 0 1 1 12 0c0 5.65-6 10-6 10z"/><circle cx="12" cy="11" r="2.5"/></svg>
+          </div>
+          <div class="c-meta">
+            <span class="label">Локация</span>
+            <span class="value">Cанкт-Петербург, Россия</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Правая колонка — форма -->
+      <form class="form-card" id="contactForm" novalidate>
+        <h3 class="form-title">Отправить сообщение</h3>
+
+<div class="f-row">
+  <div>
+    <label class="label" for="name">Имя *</label>
+    <input class="input" id="name" name="name" type="text" placeholder="Ваше имя" required>
+  </div>
+  <div>
+    <label class="label" for="phone">Телефон *</label>
+    <input class="input" id="phone" name="phone" type="tel" placeholder="+7 999 123-45-67" required>
+  </div>
+</div>
+
+<div class="f-row">
+  <div>
+    <label class="label" for="budget">Бюджет</label>
+    <select class="select" id="budget" name="budget">
+      <option value="">Выберите бюджет</option>
+      <option>до 50 000 ₽</option>
+      <option>50 000 — 150 000 ₽</option>
+      <option>150 000 — 300 000 ₽</option>
+      <option>300 000+ ₽</option>
+    </select>
+  </div>
+  <div>
+    <label class="label" for="timeline">Сроки</label>
+    <select class="select" id="timeline" name="timeline">
+      <option value="">Выберите сроки</option>
+      <option>1–2 недели</option>
+      <option>3–5 недель</option>
+      <option>6–8 недель</option>
+      <option>8+ недель</option>
+    </select>
+  </div>
+</div>
+
+<!-- Мессенджер (селект, как бюджет/сроки) -->
+<div class="f-row">
+  <div style="grid-column:1 / -1;">
+    <label class="label" for="messenger">Мессенджер *</label>
+    <select class="select" id="messenger" name="messenger" required>
+      <option value="">Где связаться с вами</option>
+      <option>Telegram</option>
+      <option>WhatsApp</option>
+      <option>Viber</option>
+      <option>Звонок по телефону</option>
+    </select>
+  </div>
+</div>
+
+<div>
+  <label class="label" for="msg">Сообщение *</label>
+  <textarea class="textarea" id="msg" name="message" placeholder="Расскажите о своём проекте..." required></textarea>
+</div>
+
+<label class="agree">
+  <input type="checkbox" id="agree" class="check" required>
+  <span>Я соглашаюсь с <a href="/privacy.html" target="_blank" rel="noopener">политикой конфиденциальности</a></span>
+</label>
+
+<button class="submit" type="submit" id="sendBtn">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 3L2 11l8 2 2 8 10-18z"/></svg>
+  Отправить сообщение
+</button>
+
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Toast -->
+<div class="toast" id="toast">Сообщение отправлено. Я свяжусь с вами в ближайшее время.</div>
+
+
+<footer class="footer" id="footer">
+  <div class="container">
+    <div class="f-grid">
+      <!-- Колонка 1 -->
+      <div>
+        <div class="brand">mishalovo</div>
+        <p class="f-text">Создаю современные веб-сайты, Telegram боты и мобильные приложения с использованием передовых технологий.</p>
+        <div class="made">
+          <span>Сделано с</span>
+          <span class="heart">❤</span>
+          <span>и</span>
+          <span class="code">&lt;/&gt;</span>
+          <span>в России</span>
+        </div>
+      </div>
+
+      <!-- Колонка 2 -->
+      <div>
+        <div class="f-title">Быстрые ссылки</div>
+        <nav class="f-links">
+          <a href="#about">О себе</a>
+          <a href="#skills">Навыки</a>
+          <a href="#portfolio">Портфолио</a>
+          <a href="#services">Услуги</a>
+          <a href="#reviews">Отзывы</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contacts">Контакты</a>
+        </nav>
+      </div>
+
+      <!-- Колонка 3 -->
+      <div>
+        <div class="f-title">Контакты</div>
+        <div class="f-contact">
+          <div class="dotline"><span class="dot"></span><span>Открыт к новым проектам</span></div>
+          <a href="mailto:amishalovo232@gmail.com">mishalovo232@gmail.com</a>
+          <!-- <a href="tel:+79991234567">+7 (999) 123-45-67</a> -->
+          <a href="https://t.me/mishalovo" target="_blank" rel="noopener">@mishalovo</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="f-divider"></div>
+
+    <div class="f-bottom">
+      <div class="copy">© <span id="curYear"></span> Минич Михаил. Все права защищены.</div>
+
+      <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap">
+        <div class="tags">
+          <span class="tag">React</span>
+          <span class="tag">Node.js</span>
+          <span class="tag">Python</span>
+        </div>
+        <button class="to-top" id="toTop" aria-label="Наверх">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 19V5M5 12l7-7 7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+/* =========================
+   Мобильное меню
+   ========================= */
+const burger = document.getElementById('burger');
+const mmenu  = document.getElementById('mmenu');
+const closeMenu = document.getElementById('closeMenu');
+
+function openMenu(){ mmenu.classList.add('open'); mmenu.setAttribute('aria-hidden','false'); }
+function hideMenu(){ mmenu.classList.remove('open'); mmenu.setAttribute('aria-hidden','true'); }
+
+burger?.addEventListener('click', openMenu);
+closeMenu?.addEventListener('click', hideMenu);
+mmenu?.addEventListener('click', e => { if(e.target === mmenu) hideMenu(); });
+
+/* =========================
+   Частицы — точки на фоне
+   ========================= */
+(function makeParticles(){
+  const root = document.getElementById('particles');
+  if(!root) return;
+  const amount = 64;
+  const ww = root.clientWidth || 600;
+  const hh = root.clientHeight || 400;
+  for(let i=0;i<amount;i++){
+    const d = document.createElement('span');
+    d.className='dot';
+    const size = Math.random() < .2 ? 8 : 4 + Math.floor(Math.random()*3);
+    d.style.width = d.style.height = size+'px';
+    d.style.left = Math.random()*ww+'px';
+    d.style.top  = Math.random()*hh+'px';
+    d.style.animationDelay = (Math.random()*8)+'s';
+    d.style.opacity = (0.35 + Math.random()*0.5).toFixed(2);
+    root.appendChild(d);
+  }
+})();
+
+(function counters(){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.count,10) || 0;
+      const plus = /\+$/.test(el.textContent.trim());
+      let cur = 0;
+      const step = Math.max(1, Math.round(target/60));
+      const t = setInterval(()=>{
+        cur += step;
+        if(cur >= target){ cur = target; clearInterval(t); }
+        el.textContent = cur + (plus ? '+' : '');
+      }, 16);
+      io.unobserve(el);
+    });
+  }, { threshold:.4 });
+  document.querySelectorAll('.num[data-count]').forEach(n=>io.observe(n));
+})();
+
+
+(function techObserver(){
+  const section = document.querySelector('#skills');
+  if(!section) return;
+
+  let played = false;
+  const fills = section.querySelectorAll('.fill[data-fill]');
+  const nums  = section.querySelectorAll('.s-val[data-target]');
+
+  function animate(){
+    if(played) return; played = true;
+    section.classList.add('played');
+
+    // полосы
+    fills.forEach((el,i)=>{
+      const v = Math.min(100, Math.max(0, parseInt(el.dataset.fill,10)||0));
+      el.style.transitionDelay = (i*80)+'ms';
+      requestAnimationFrame(()=> el.style.width = v+'%');
+    });
+
+    // проценты
+    nums.forEach((n,i)=>{
+      const target = Math.min(100, Math.max(0, parseInt(n.dataset.target,10)||0));
+      const dur = 1200 + i*60;
+      const start = performance.now();
+      (function tick(now){
+        const p = Math.min(1, (now-start)/dur);
+        n.textContent = Math.round(target*p) + '%';
+        if(p<1) requestAnimationFrame(tick);
+      })(start);
+    });
+  }
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ animate(); io.disconnect(); } });
+  }, {threshold:.35});
+  io.observe(section);
+})();
+
+
+/* Плавное появление карточек при скролле + доступность фокуса */
+(function portfolioReveal(){
+  const cards = document.querySelectorAll('#portfolio .pcard');
+  if(!cards.length) return;
+
+  const io = new IntersectionObserver((ents)=>{
+    ents.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:.25});
+
+  cards.forEach(c=>io.observe(c));
+
+  // Клавиатурный фокус на экшены — показываем панель и при табе
+  cards.forEach(card=>{
+    const act = card.querySelector('.act');
+    if(!act) return;
+    card.addEventListener('focusin', ()=> act.style.opacity = 1);
+    card.addEventListener('focusout', ()=> act.style.opacity = '');
+  });
+})();
+
+
+/* Появление карточек при скролле (и иконки всплывают) */
+(function servicesReveal(){
+  const section = document.querySelector('#services');
+  if(!section) return;
+  const cards = section.querySelectorAll('.scard');
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:.25});
+
+  cards.forEach((c,i)=>{
+    // ступенчатая задержка
+    c.style.transitionDelay = (i*80)+'ms';
+    const ico = c.querySelector('.s-ico');
+    if(ico) ico.style.transitionDelay = (120 + i*80) + 'ms';
+    io.observe(c);
+  });
+})();
+
+/* Появление CTA и отзывов + заполнение звёзд */
+(function revealCtaAndReviews(){
+  // CTA
+  const cta = document.getElementById('cta-custom');
+  if(cta){
+    const io1 = new IntersectionObserver((e)=>{
+      e.forEach(x=>{
+        if(x.isIntersecting){ cta.classList.add('show'); io1.disconnect(); }
+      });
+    }, {threshold:.25});
+    io1.observe(cta);
+  }
+
+  // Отзывы
+  const cards = document.querySelectorAll('.rcard');
+  if(cards.length){
+    const io2 = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){
+          e.target.classList.add('show');
+          io2.unobserve(e.target);
+        }
+      });
+    }, {threshold:.25});
+    cards.forEach(c=>{
+      // звёзды из data-stars
+      const s = parseInt(c.dataset.stars || '5', 10);
+      const starsEl = c.querySelector('.stars');
+      if(starsEl){
+        let html = '';
+        for(let i=1;i<=5;i++){
+          html += i<=s
+            ? "<svg viewBox='0 0 24 24' width='18' height='18' fill='#ffd76a'><path d='M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3 1.2-6.8-5-4.9 6.9-1z'/></svg>"
+            : "<svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='#ffd76a' stroke-width='1.6'><path d='M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.3-6.2 3.3 1.2-6.8-5-4.9 6.9-1z'/></svg>";
+        }
+        starsEl.innerHTML = html;
+      }
+      io2.observe(c);
+    });
+  }
+})();
+
+
+(function counters(){
+  const section = document.querySelector('#stats');
+  if(!section) return;
+  const vals = section.querySelectorAll('.counter');
+  const cards = section.querySelectorAll('.stat');
+
+  const io = new IntersectionObserver((entries)=>{
+    if(entries.some(e => e.isIntersecting)){
+      // показать карточки ступенькой
+      cards.forEach((c,i)=>{ c.style.transitionDelay = (i*80)+'ms'; c.classList.add('show'); });
+
+      // анимировать цифры
+      vals.forEach((el,i)=>{
+        const to = parseInt(el.dataset.to||'0', 10);
+        const suffix = el.dataset.suffix || '';
+        const dur = 1200 + i*120;
+        const start = performance.now();
+        (function tick(now){
+          const p = Math.min(1, (now-start)/dur);
+          el.textContent = Math.round(to*p) + suffix;
+          if(p<1) requestAnimationFrame(tick);
+        })(start);
+      });
+
+      io.disconnect();
+    }
+  }, {threshold:.35});
+  io.observe(section);
+})();
+
+/* ===== FAQ: аккордеон (один открыт за раз), плавная высота — FIX ===== */
+(function faq(){
+  const list = document.querySelector('.faq-list');
+  if (!list) return;
+
+  const single = list.dataset.accordion === 'single';
+  const getInner = d => d.querySelector('.faq-a .inner');
+
+  function openItem(d){
+    const inner = getInner(d);
+    if (!inner) return;
+    d.setAttribute('open','');                       // состояние открыто
+    inner.style.height = inner.scrollHeight + 'px';  // анимируем до контента
+    inner.addEventListener('transitionend', () => {
+      inner.style.height = 'auto';                   // фиксируем высоту
+    }, { once:true });
+  }
+  function closeItem(d){
+    const inner = getInner(d);
+    if (!inner) return;
+    inner.style.height = inner.scrollHeight + 'px';  // зафиксировать текущую
+    requestAnimationFrame(() => { inner.style.height = '0px'; }); // анимировать к 0
+    inner.addEventListener('transitionend', () => {
+      d.removeAttribute('open');                     // после анимации закрыть
+    }, { once:true });
+  }
+
+  // стартовые высоты
+  list.querySelectorAll('.faq-item').forEach(d=>{
+    const inner = getInner(d);
+    if (inner) inner.style.height = '0px';
+  });
+
+  // делегирование кликов по summary
+  list.addEventListener('click', (e)=>{
+    const summary = e.target.closest('summary.faq-q');
+    if (!summary) return;
+    e.preventDefault();                              // выключаем нативный toggle
+
+    const item = summary.parentElement;              // <details>
+    const isOpen = item.hasAttribute('open');
+
+    if (single){
+      list.querySelectorAll('.faq-item[open]').forEach(d=>{
+        if (d !== item) closeItem(d);
+      });
+    }
+
+    isOpen ? closeItem(item) : openItem(item);
+  });
+})();
+
+
+/* Показать CTA при прокрутке */
+(function(){
+  const box = document.getElementById('faqCtaBox');
+  if(!box) return;
+  const io = new IntersectionObserver((ents)=>{
+    ents.forEach(e=>{ if(e.isIntersecting){ box.classList.add('show'); io.disconnect(); } });
+  }, {threshold:.25});
+  io.observe(box);
+})();
+
+/* Валидация и «отправка» формы (телефон + мессенджер + согласие) */
+(function(){
+  const form  = document.getElementById('contactForm');
+  const btn   = document.getElementById('sendBtn');
+  const toast = document.getElementById('toast');
+  if(!form) return;
+
+  const nameEl = form.querySelector('#name');
+  const phoneEl= form.querySelector('#phone');
+  const msgEl  = form.querySelector('#msg');
+  const msgrEl = form.querySelector('#messenger');
+  const agree  = form.querySelector('#agree');
+
+  const mark = (el, ok) => el.classList.toggle('err', !ok);
+
+  const isPhone = v => {
+    const digits = (v||'').replace(/\D/g,'');
+    return digits.length >= 10 && digits.length <= 16; // универсально
+  };
+
+  function showToast(text){
+    if(!toast) return;
+    if(text) toast.textContent = text;
+    toast.classList.add('show');
+    setTimeout(()=> toast.classList.remove('show'), 2600);
+  }
+
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+
+    const nameOk = (nameEl.value.trim().length > 1);
+    const phoneOk= isPhone(phoneEl.value);
+    const msgOk  = (msgEl.value.trim().length > 5);
+    const msgrOk = (msgrEl.value.trim() !== '');
+    const agreeOk= agree.checked === true;
+
+    mark(nameEl, nameOk);
+    mark(phoneEl, phoneOk);
+    mark(msgEl, msgOk);
+    mark(msgrEl, msgrOk);
+    agree.classList.toggle('err', !agreeOk);
+
+    if(!(nameOk && phoneOk && msgOk && msgrOk && agreeOk)) return;
+
+    btn.disabled = true;
+    const old = btn.innerHTML;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg> Отправка...';
+
+    // имитация отправки
+    setTimeout(()=>{
+      form.reset();
+      btn.disabled = false;
+      btn.innerHTML = old;
+      showToast('Заявка отправлена. Свяжусь с вами в выбранном мессенджере.');
+    }, 1100);
+  });
+
+  // live-валидация
+  ['input','change','blur'].forEach(ev=>{
+    form.addEventListener(ev, (e)=>{
+      const t = e.target;
+      if(t === phoneEl) mark(phoneEl, isPhone(phoneEl.value));
+      if(t === nameEl)  mark(nameEl, nameEl.value.trim().length > 1);
+      if(t === msgEl)   mark(msgEl,  msgEl.value.trim().length > 5);
+      if(t === msgrEl)  mark(msgrEl, msgrEl.value.trim() !== '');
+      if(t === agree)   agree.classList.toggle('err', !agree.checked);
+    });
+  });
+})();
+
+/* Footer: год + кнопка «вверх» */
+(function(){
+  const y = document.getElementById('curYear');
+  if (y) y.textContent = new Date().getFullYear();
+
+  const btn = document.getElementById('toTop');
+  btn?.addEventListener('click', ()=> {
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+
+
+/* Валидация и отправка формы в Telegram */
+(function(){
+  const form  = document.getElementById('contactForm');
+  const btn   = document.getElementById('sendBtn');
+  const toast = document.getElementById('toast');
+  if(!form) return;
+
+  // === ТВОИ ДАННЫЕ ТЕЛЕГРАМ ===
+  const telegramToken = '7305679199:AAGZyy9VTYRMdmccXnejIvPebaAtVvCgr1M';
+  const telegramChatId = '-4855775010';
+
+  // Поля формы
+  const nameEl = form.querySelector('#name');
+  const phoneEl= form.querySelector('#phone');
+  const msgEl  = form.querySelector('#msg');
+  const msgrEl = form.querySelector('#messenger');
+  const budgetEl = form.querySelector('#budget');
+  const timelineEl = form.querySelector('#timeline');
+  const agree  = form.querySelector('#agree');
+
+  const mark = (el, ok) => el.classList.toggle('err', !ok);
+  const isPhone = v => {
+    const digits = (v||'').replace(/\D/g,'');
+    return digits.length >= 10 && digits.length <= 16;
+  };
+  const showToast = (text) => {
+    if(!toast){ alert(text); return; }
+    if(text) toast.textContent = text;
+    toast.classList.add('show');
+    setTimeout(()=> toast.classList.remove('show'), 2600);
+  };
+  const esc = (s='') => s.replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
+
+  form.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+
+    // Валидация
+    const nameOk = (nameEl.value.trim().length > 1);
+    const phoneOk= isPhone(phoneEl.value);
+    const msgOk  = (msgEl.value.trim().length > 5);
+    const msgrOk = (msgrEl.value.trim() !== '');
+    const agreeOk= agree.checked === true;
+
+    mark(nameEl, nameOk);
+    mark(phoneEl, phoneOk);
+    mark(msgEl, msgOk);
+    mark(msgrEl, msgrOk);
+    agree.classList.toggle('err', !agreeOk);
+
+    if(!(nameOk && phoneOk && msgOk && msgrOk && agreeOk)) return;
+
+    // Формируем текст сообщения (HTML-разметка для Telegram)
+    const title = '<b>📝 Новая заявка с сайта (mishalovo)</b>';
+    const lines = [
+      `👤 <b>Имя:</b> ${esc(nameEl.value.trim())}`,
+      `📞 <b>Телефон:</b> ${esc(phoneEl.value.trim())}`,
+      `💬 <b>Мессенджер:</b> ${esc(msgrEl.value.trim())}`,
+      budgetEl?.value ? `💰 <b>Бюджет:</b> ${esc(budgetEl.value.trim())}` : null,
+      timelineEl?.value ? `⏱ <b>Сроки:</b> ${esc(timelineEl.value.trim())}` : null,
+      `✉️ <b>Сообщение:</b>\n${esc(msgEl.value.trim())}`,
+      `🔗 <b>Страница:</b> ${esc(location.href)}`,
+      `🕒 <b>Время:</b> ${new Date().toLocaleString()}`
+    ].filter(Boolean);
+    const text = [title, '', ...lines].join('\n');
+
+    // UI: блокируем кнопку на время отправки
+    const oldHTML = btn.innerHTML;
+    btn.disabled = true;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg> Отправка...';
+
+    try{
+      const resp = await fetch(`https://api.telegram.org/bot${telegramToken}/sendMessage`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          chat_id: telegramChatId,
+          text,
+          parse_mode: 'HTML',
+          disable_web_page_preview: true
+        })
+      });
+
+      if(!resp.ok){
+        const t = await resp.text().catch(()=> '');
+        throw new Error('Telegram API error ' + resp.status + ' ' + t);
+      }
+
+      form.reset();
+      showToast('Заявка отправлена. Я свяжусь с вами в выбранном мессенджере.');
+    }catch(err){
+      console.error(err);
+      showToast('Не удалось отправить. Попробуйте позже.');
+    }finally{
+      btn.disabled = false;
+      btn.innerHTML = oldHTML;
+    }
+  });
+
+  // live-валидация
+  ['input','change','blur'].forEach(ev=>{
+    form.addEventListener(ev, (e)=>{
+      const t = e.target;
+      if(t === phoneEl) mark(phoneEl, isPhone(phoneEl.value));
+      if(t === nameEl)  mark(nameEl, nameEl.value.trim().length > 1);
+      if(t === msgEl)   mark(msgEl,  msgEl.value.trim().length > 5);
+      if(t === msgrEl)  mark(msgrEl, msgrEl.value.trim() !== '');
+      if(t === agree)   agree.classList.toggle('err', !agree.checked);
+    });
+  });
+})();
+
+</script>
+</body>
+</html>
